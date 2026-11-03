@@ -27,11 +27,17 @@ WIRE_OFF = [0xA8]  # set per binary by Extractor.detect_wire_offset
 def wire_store(i):
     """Packet encoding flags: `mov byte [x+0xa8|0xa9], imm` on a member
     descriptor. PacketSchemaWriter ORs these two bytes and tests bit 0
-    (varint), bit 1 (alternate int32 form) and bit 3 (fixed u32 sizes)."""
+    (varint), bit 1 (alternate int32 form) and bit 3 (fixed u32 sizes).
+
+    The descriptor is never on the registration function's own frame, so a
+    stack write such as `mov byte [rsp+0xb9], 1` is a local that merely sits at
+    the same offset. Counting those gave 29 false varints in the 1.26.60.6 dump."""
     if i.mnemonic != "mov" or len(i.operands) != 2:
         return None
     dst, src = i.operands
     if dst.type != X86_OP_MEM or src.type != X86_OP_IMM or dst.size != 1:
+        return None
+    if i.reg_name(dst.mem.base) in ("rsp", "rbp"):
         return None
     if dst.mem.disp in (WIRE_OFF[0], WIRE_OFF[0] + 1) and dst.mem.index == 0:
         return src.imm & 0xFF
