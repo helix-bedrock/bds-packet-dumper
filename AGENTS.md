@@ -34,6 +34,14 @@ python dumper/update.py [--preview] [--version X]
 | `dumper/compare_docs.py`, `dumper/validate_docs.py` | Accuracy against Mojang's docs |
 | `dumper/update.py` | One-command pipeline |
 
+## No hard-coded values (strict)
+
+No raw strings, keys, IDs or numbers for things that have a name: use typed values, or one named
+constant in the package that owns them. Values belong to their type as fields and methods, come from
+the game data or a rule, and have one source; no copied code and no special cases. What a server
+owner may want to change goes in the config. Never add a new one, fix what you touch. Full rule:
+"No hard-coded values" in `../.github/AGENT_RULES.md`.
+
 ## Invariants: do not break these
 
 1. Never commit Mojang binaries, dumps, decompiled code or disassembly. `work/`
