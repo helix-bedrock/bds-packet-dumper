@@ -1,8 +1,15 @@
-# bds-packet-dumper
+<div align="center">
 
-**Dumps every Minecraft: Bedrock packet and enum from the official Linux server**
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/header-dark.svg">
+  <img src=".github/header-light.svg" alt="bds-packet-dumper" height="140">
+</picture>
+
+Dumps every Minecraft: Bedrock packet and enum from the official Linux server
 
 [![Discord](https://img.shields.io/discord/1568071670097518763?label=discord&logo=discord&logoColor=white&color=5865F2)](https://discord.gg/Fbmc69Gqr7)
+
+</div>
 
 For when Mojang's [protocol docs](https://github.com/Mojang/bedrock-protocol-docs) are late, or when you need the
 enum numbers they leave out. It also compares two versions. About 2.5 minutes per version.
